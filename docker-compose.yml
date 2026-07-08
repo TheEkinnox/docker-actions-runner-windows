@@ -1,0 +1,14 @@
+---
+services:
+  runner:
+    image: github-runner-win:latest
+    platform: windows
+    deploy:
+      mode: replicated
+      replicas: 1
+    build:
+      context: .
+      args:
+        RUNNER_VERSION: '2.335.1'
+    env_file:
+      ./.env
