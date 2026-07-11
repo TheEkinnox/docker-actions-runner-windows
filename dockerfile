@@ -33,9 +33,10 @@ ADD scripts/Install-Choco.ps1 .
 RUN .\Install-Choco.ps1 -Wait; \
     Remove-Item .\Install-Choco.ps1 -Force
 
-#Install Git, GitHub-CLI and PowerShell Core with Chocolatey (add more tooling if needed at build)
+#Install Git, Git LFS, GitHub-CLI and PowerShell Core with Chocolatey (add more tooling if needed at build)
 RUN choco install -y \
     git \
+    git-lfs \
     gh \
     powershell-core
 
