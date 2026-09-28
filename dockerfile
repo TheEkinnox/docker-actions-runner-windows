@@ -33,12 +33,13 @@ ADD scripts/Install-Choco.ps1 .
 RUN .\Install-Choco.ps1 -Wait; \
     Remove-Item .\Install-Choco.ps1 -Force
 
-#Install Git, Git LFS, GitHub-CLI and PowerShell Core with Chocolatey (add more tooling if needed at build)
+#Install Git, Git LFS, GitHub-CLI, PowerShell Core and LLVM with Chocolatey (add more tooling if needed at build)
 RUN choco install -y \
     git \
     git-lfs \
     gh \
-    powershell-core
+    powershell-core \
+    llvm
 
 RUN choco install -y --execution-timeout=0 visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --norestart --wait --quiet"
 
